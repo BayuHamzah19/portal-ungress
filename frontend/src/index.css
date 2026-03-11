@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-2xl shadow-slate-200/50 rounded-[2rem];
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-indigo-600 hover:from-primary-700 hover:to-indigo-700 text-white rounded-2xl transition-all duration-300 active:scale-95 shadow-xl shadow-primary-500/25 font-bold text-sm tracking-tight;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-5 py-3.5 rounded-2xl transition-all duration-300 text-slate-500 hover:bg-slate-50 hover:text-primary-600 relative overflow-hidden;
+  }
+
+  .sidebar-item-active {
+    @apply bg-primary-600 text-white shadow-xl shadow-primary-600/20 font-bold;
+  }
+
+  .sidebar-item-active::after {
+    content: '';
+    @apply absolute right-0 top-1/2 -translate-y-1/2 w-1.5 h-8 bg-white rounded-l-full;
+  }
+
+  .modern-card {
+    @apply bg-white rounded-[2.5rem] border border-slate-100 shadow-xl shadow-slate-200/40 p-8 transition-all duration-500 hover:shadow-2xl hover:shadow-primary-500/5 hover:-translate-y-1;
+  }
+
+  .stat-card-glow {
+    @apply absolute -bottom-10 -right-10 w-32 h-32 rounded-full blur-3xl opacity-10 transition-all duration-700;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300;
+}
